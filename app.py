@@ -75,6 +75,15 @@ if st.button("🚀 Predict Crop Yield"):
 
     st.success(f"🌱 Predicted Crop Yield: **{round(prediction[0],2)}**")
 
+from sklearn.metrics import r2_score, mean_absolute_error
+
+y_pred = model.predict(X)
+
+st.markdown("### Model Performance")
+
+st.write("Mean Absolute Error:", round(mean_absolute_error(y, y_pred),2))
+st.write("R2 Score:", round(r2_score(y, y_pred),2))
+
 # -----------------------------
 # DATA VISUALIZATION
 # -----------------------------
@@ -82,6 +91,10 @@ st.markdown("---")
 st.header("Agricultural Data Insights")
 
 st.line_chart(df[["Rainfall","Temperature","Pesticides"]])
+
+st.markdown("### Dataset Preview")
+
+st.dataframe(df.head())
 
 # -----------------------------
 # FOOTER
@@ -91,3 +104,5 @@ st.write("Developed by **Shrutika Darade** | AI & Data Science Internship Projec
 if st.button("Predict Yield"):
     prediction = model.predict([[rainfall, temperature, pesticides]])
     st.success(f"Predicted Crop Yield: {round(prediction[0],2)}")
+
+
